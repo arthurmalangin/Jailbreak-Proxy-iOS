@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.mobproxy.agent</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/var/jb/usr/bin/agentd</string>
+	</array>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>DYLD_LIBRARY_PATH</key>
+		<string>/var/jb/usr/lib</string>
+		<key>MP_SHELL</key>
+		<string>/var/jb/usr/bin/sh</string>
+		<key>MP_SERVER_HOST</key>
+		<string>__SERVER_HOST__</string>
+		<key>MP_SERVER_PORT</key>
+		<string>__SERVER_PORT__</string>
+		<key>MP_AGENT_TOKEN</key>
+		<string>__AGENT_TOKEN__</string>
+		<key>MP_CERT</key>
+		<string>/var/jb/etc/mobproxy/certs/agent.crt</string>
+		<key>MP_KEY</key>
+		<string>/var/jb/etc/mobproxy/certs/agent.key</string>
+		<key>MP_CA</key>
+		<string>/var/jb/etc/mobproxy/certs/ca.crt</string>
+		<key>MP_ROTATE_CMD</key>
+		<string>/var/jb/usr/bin/mobproxy-rotate.sh</string>
+	</dict>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+
+	<!-- IMPORTANT: with a Background type, iOS aggressively degrades the
+	     process QoS - timers stretch to minutes while asleep, the tunnel dies
+	     and the proxy goes silent until manual wake. Interactive keeps the
+	     daemon scheduled normally even with the screen off. -->
+	<key>POSIXSpawnType</key>
+	<string>Interactive</string>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+
+	<key>UserName</key>
+	<string>root</string>
+
+	<key>StandardOutPath</key>
+	<string>/var/jb/tmp/agentd.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/jb/tmp/agentd.log</string>
+</dict>
+</plist>

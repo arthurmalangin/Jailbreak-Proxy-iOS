@@ -1,0 +1,9 @@
+Package: com.mobproxy.airplanetoggle
+Name: AirplaneToggle
+Description: Toggle airplane mode via Darwin notifications (for mobproxy IP rotation)
+Maintainer: Louis
+Author: Louis
+Section: Tweaks
+Depends: ellekit
+Architecture: iphoneos-arm64
+Version: 1.0.0
